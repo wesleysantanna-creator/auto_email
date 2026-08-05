@@ -1,2 +1,4 @@
+from .main import run
+
 def main() -> None:
-    print("Hello from ubn!")
+    run()
