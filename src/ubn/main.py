@@ -14,12 +14,20 @@ def run():
 
     args = parser.parse_args()
 
+    print("Loading recipients...")
     recipients = load_recipients(args.csv)
+    print(f"Recipients loaded: {len(recipients)}")
     mailer = Mailer()
 
     try:
+        print("Connecting to mailer...")
         mailer.connect()
+        print("Connected.")
         for recipient in recipients:
-            mailer.send_email(recipient["email"], args.subject, args.body)
+            print(f"Sending to {recipient['email']}...")
+            mailer.send_email(recipient["email"], args.subject, context=recipient)
     finally:
         mailer.close()
+
+if __name__ == "__main__":
+    run()
