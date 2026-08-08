@@ -17,3 +17,6 @@ class Config:
     SMTP_USER = get_env_variable("SMTP_USER")
     SMTP_PASSWORD = get_env_variable("SMTP_PASSWORD")
     FROM_EMAIL = get_env_variable("FROM_EMAIL")
+    PHOTOS_MENTORES_DIR = get_env_variable("PHOTOS_MENTORES_DIR")
+    PHOTOS_MENTORADOS_DIR = get_env_variable("PHOTOS_MENTORADOS_DIR")
+    PHOTOS_COMMON_DIR = get_env_variable("PHOTOS_COMMON_DIR")
